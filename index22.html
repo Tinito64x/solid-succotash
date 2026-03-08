@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mini IA</title>
+<style>
+  body { font-family: Arial; }
+  input, button { padding: 10px; margin: 5px; }
+</style>
+</head>
+<body>
+<h1>Chat con IA básica</h1>
+<input id="userInput" placeholder="Escribe algo...">
+<button onclick="responder()">Enviar</button>
+<p id="respuesta"></p>
+
+<script>
+const respuestas = {
+  "hola": "¡Hola! ¿Cómo estás?",
+  "adiós": "¡Hasta luego!",
+  "como estas": "¡Estoy bien, gracias por preguntar!"
+};
+
+function responder() {
+  const input = document.getElementById("userInput").value.toLowerCase();
+  const respuesta = respuestas[input] || "No entiendo lo que dices 😅";
+  document.getElementById("respuesta").innerText = respuesta;
+}
+</script>
+</body>
+</html>
